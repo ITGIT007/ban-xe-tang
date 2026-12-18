@@ -221,6 +221,11 @@ function buildBg() {
   if (biome === 1) { // đụn cát
     for (let k = 0; k < 14; k++) { const y0 = R() * H, a = R() * 6; g.strokeStyle = k % 2 ? 'rgba(255,240,205,0.35)' : 'rgba(150,115,60,0.22)'; g.lineWidth = (3 + R() * 6) * U; g.beginPath(); for (let x = 0; x <= W; x += 12) g.lineTo(x, y0 + Math.sin(x / (90 * U) + a) * 14 * U); g.stroke(); }
   }
+  if (biome === 0) { // khóm cỏ, hoa dại, mảng đất trống cho mặt đất thật hơn
+    for (let i = 0; i < W * H / 9000; i++) { const x = R() * W, y = R() * H, r = (8 + R() * 22) * U; g.fillStyle = 'rgba(120,95,55,0.18)'; g.beginPath(); g.ellipse(x, y, r, r * (0.5 + R() * 0.4), R() * 3, 0, TAU); g.fill(); }
+    for (let i = 0; i < W * H / 900; i++) { const x = R() * W, y = R() * H, n = 3 + Math.floor(R() * 4), h0 = (4 + R() * 6) * U, dark = R() < 0.5; g.strokeStyle = dark ? 'rgba(40,70,25,0.55)' : 'rgba(170,205,110,0.5)'; g.lineWidth = Math.max(1, 1.1 * U); g.beginPath(); for (let k = 0; k < n; k++) { const a = -Math.PI / 2 + (k - n / 2) * 0.28 + (R() - 0.5) * 0.3; g.moveTo(x + k * U, y); g.quadraticCurveTo(x + k * U + Math.cos(a) * h0 * 0.5, y + Math.sin(a) * h0 * 0.6, x + k * U + Math.cos(a) * h0, y + Math.sin(a) * h0); } g.stroke(); }
+    for (let i = 0; i < W * H / 14000; i++) { const x = R() * W, y = R() * H, col = ['#fff8e1', '#ffeb3b', '#e1bee7', '#ffffff'][i % 4]; for (let k = 0; k < 3; k++) { g.fillStyle = col; g.beginPath(); g.arc(x + (R() - 0.5) * 10 * U, y + (R() - 0.5) * 10 * U, 1.4 * U, 0, TAU); g.fill(); } }
+  }
   // đường đất có vệt bánh xích
   const rx0 = W * (0.25 + R() * 0.5), ph0 = R() * 6, pts = []; for (let y = -30; y <= H + 30; y += 20) pts.push([rx0 + Math.sin(y / (H * 0.3) + ph0) * W * 0.12 + Math.sin(y / (H * 0.09) + ph0 * 2) * W * 0.015, y]);
   const road = (w, col) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); };
