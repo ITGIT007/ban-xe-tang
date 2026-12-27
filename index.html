@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="c1b914c1fd74">
+<meta name="build" content="e43551e50572">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#2f3a22">
 <title>Xe Tăng Thép – Giữ Vững Phòng Tuyến</title>
@@ -1418,7 +1418,7 @@ function stageWon() {
   if (more) { let k = 3; clearInterval(autoT); autoT = setInterval(() => { const el = $('anS'); if (!el || app !== 'result') return clearInterval(autoT); el.textContent = --k; if (k <= 0) { clearInterval(autoT); doAction('nextst'); } }, 1000); }
 }
 function failStage(why) { app = 'result'; quiet(); sfx.over(); const s = stage; showCard(`<h2>Chưa qua được màn ${s.i + 1}</h2><p>${why}</p><p class="sub">${{ hold: 'Mẹo: bắn trước những xe đang chĩa nòng vào cầu.', escort: 'Mẹo: dọn xe địch ở gần đoàn xe cứu thương trước.', base: 'Mẹo: thùng xăng đỏ nổ rất mạnh, hãy bắn khi địch đứng gần.', boss: 'Mẹo: nhắm đúng vòng sáng, sát thương tăng 2,5 lần.', waves: 'Mẹo: nấp sau boongke khi thấy nhiều đạn bay tới.' }[s.t]}</p><div class="row"><button class="btn" data-act="again">🔁 Thử lại</button><button class="btn alt" data-act="garage">🛠 Xưởng xe</button><button class="btn ghost" data-act="map">🗺️ Bản đồ</button>${opts.diff ? '<button class="btn ghost" data-act="easier">🙂 Giảm độ khó</button>' : ''}</div>`); }
-const unlocked = i => i === 0 || !!prog.best[i - 1] || !!prog.best[i], curStage = () => { for (let i = 0; i < CAMP.length; i++) if (!prog.best[i]) return i; return CAMP.length - 1; };
+const unlocked = i => i % 6 === 0 || !!prog.best[i - 1] || !!prog.best[i], curStage = () => { for (let i = 0; i < CAMP.length; i++) if (!prog.best[i]) return i; return CAMP.length - 1; };
 function showMap() { app = 'menu'; quiet(); $('hud').classList.add('hidden'); const tot = Object.values(prog.best).reduce((a, b) => a + b, 0), cur = curStage(); showCard(`<h2>🗺️ Chiến dịch</h2><p class="sub">⭐ ${tot}/90 · 🎖️ ${prog.medals}</p>${REG.map((r, k) => `<div class="reg r${k}"><b>${r[1]} ${r[0]}</b><div>${CAMP.slice(k * 6, k * 6 + 6).map((m, j) => { const i = k * 6 + j, u = unlocked(i), b = prog.best[i] || 0; return `<button class="nd ${u ? '' : 'lock'} ${i === cur ? 'cur' : ''}" ${u ? `data-act="stage" data-i="${i}"` : 'disabled'} title="${m[0]}"><span>${u ? MIS[m[1]][0] : '🔒'}</span><small>${i + 1}</small><em>${'★'.repeat(b)}${'☆'.repeat(u ? 3 - b : 0)}</em></button>`; }).join('')}</div></div>`).join('')}<div class="row"><button class="btn alt" data-act="garage">🛠 Xưởng xe</button><button class="btn ghost" data-act="menu">‹ Quay lại</button></div>`); const el = card.querySelector('.nd.cur'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center' }); }
 
 /* ---------- Xưởng xe ---------- */
