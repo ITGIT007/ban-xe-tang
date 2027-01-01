@@ -492,7 +492,7 @@ const AMMO = [
   { id: 'ap', icon: '🔩', name: 'Xuyên giáp', give: 10, desc: 'bay cực nhanh, xuyên giáp gây 5 sát thương lên một xe' },
   { id: 'he', icon: '🧨', name: 'Nổ mạnh', give: 8, desc: 'vùng nổ rộng gấp gần 2 lần, sát thương kép' },
   { id: 'cluster', icon: '💥', name: 'Đạn chùm', give: 6, desc: 'tách ra 4 quả nổ phụ quanh điểm rơi' },
-  { id: 'fire', icon: '🔥', name: 'Đạn lửa', give: 6, desc: 'để lại biển lửa thiêu xe địch trong 5 giây' },
+  { id: 'fire', icon: '🔥', name: 'Đạn lửa', give: 6, desc: 'để lại vùng lửa chặn xe đối thủ trong 5 giây' },
   { id: 'missile', icon: '🚀', name: 'Tên lửa', give: 5, desc: 'tự bám mục tiêu – khắc tinh của trực thăng' }
 ];
 const BIOMES = [
@@ -503,11 +503,11 @@ const BIOMES = [
   { name: 'Bờ biển', base: '#e3cd98', tints: ['#d6bb80', '#f0dfb4', '#cdb07a', '#e8d4a4'], road: '#c4a672', track: 'rgba(90,70,40,0.08)', scorch: '50,38,22' }
 ];
 const UPGRADES = [
-  { id: 'armor', icon: '🧱', name: 'Giáp dày', desc: '+30 máu tối đa và sửa đầy xe' },
+  { id: 'armor', icon: '🧱', name: 'Giáp dày', desc: '+30 độ bền tối đa và sửa đầy xe' },
   { id: 'reload', icon: '⏩', name: 'Nạp đạn nhanh', desc: 'Bắn nhanh hơn 18%', ok: () => player.reload > 0.2 },
   { id: 'blast', icon: '💣', name: 'Đạn nổ lớn', desc: 'Vùng nổ rộng hơn 25%' },
   { id: 'engine', icon: '⚙️', name: 'Động cơ mạnh', desc: 'Xe chạy nhanh hơn 25%' },
-  { id: 'heal', icon: '🧰', name: 'Đội sửa chữa', desc: 'Hồi 60 máu ngay', ok: () => player.hp < player.maxHp * 0.75 },
+  { id: 'heal', icon: '🧰', name: 'Đội sửa chữa', desc: 'Hồi 60 độ bền ngay', ok: () => player.hp < player.maxHp * 0.75 },
   { id: 'pierce', icon: '🎯', name: 'Đầu đạn cứng', desc: 'Trúng trực diện gây thêm 1 sát thương', ok: () => player.pierce < 5 },
   { id: 'bunker', icon: '🏗️', name: 'Gia cố boongke', desc: 'Xây lại mọi boongke, bền hơn 50%' }
 ];
@@ -1275,10 +1275,10 @@ function showMenu() {
       <li><b>Chuột / chạm:</b> di để ngắm, giữ để bắn liên tục. Xe chạy theo tâm ngắm.</li>
       <li><b>Lái riêng:</b> bấm phím A, D hoặc ◀ ▶ (trên màn hình cũng có nút) để xe chạy riêng, vừa né vừa ngắm. Bấm nút 🕹 để đổi lại.</li>
       <li><b>Bàn tay:</b> di tay để ngắm, nắm tay ✊ để bắn, giơ ✌️ để đổi đạn. Máy tự giúp ngắm và né đạn.</li>
-      <li><b>Chiến dịch:</b> diệt xe địch, giữ cầu 🌉, hộ tống xe cứu thương 🚑, phá căn cứ 🏭 và đánh trùm ☠️. Mỗi màn có 3 sao, sao mới cho thêm huy hiệu 🎖️.</li>
+      <li><b>Chiến dịch:</b> thắng xe đối thủ, giữ cầu 🌉, hộ tống xe cứu thương 🚑, phá căn cứ 🏭 và đánh trùm ☠️. Mỗi màn có 3 sao, sao mới cho thêm huy hiệu 🎖️.</li>
       <li><b>Trùm:</b> bắn vào vòng sáng để gây sát thương gấp 2,5 lần.</li>
-      <li>Bắn <b>thùng xăng đỏ</b> khi địch đứng gần để nổ lan. Vòng đỏ trên đất là pháo sắp rơi, chạy ra ngay.</li>
-      <li>🧱 Boongke chắn đạn địch. 🪂 Máy bay thả đạn đặc biệt: lái xe tới nhặt hoặc bắn trúng dù. Đổi đạn bằng thanh dưới màn hình hoặc phím 1–6.</li>
+      <li>Bắn <b>thùng xăng đỏ</b> khi xe đối thủ đứng gần để nổ lan. Vòng đỏ trên đất là pháo sắp rơi, chạy ra ngay.</li>
+      <li>🧱 Boongke chắn đạn đối thủ. 🪂 Máy bay thả đạn đặc biệt: lái xe tới nhặt hoặc bắn trúng dù. Đổi đạn bằng thanh dưới màn hình hoặc phím 1–6.</li>
     </ul>`);
   const ca = $('optAs'); if (ca) ca.onchange = () => { opts.assist = ca.checked; saveLS('xt_opts', opts); };
   const cb = $('optMusic'); if (cb) cb.onchange = () => setMusic(cb.checked);
@@ -1326,7 +1326,7 @@ function gameOver() {
   let entry = null, rank = -1;
   if (score > 0) { entry = { n: prof.name || 'Chiến sĩ', s: score, w: wave, d: new Date().toISOString().slice(0, 10) }; board.push(entry); board.sort((a, b) => b.s - a.s); board = board.slice(0, 10); rank = board.indexOf(entry); if (rank < 0) entry = null; saveLS('xt_board', board); }
   const st = Object.keys(kills).map(k => `<span class="stat">${ET[k].name} ×${kills[k]}</span>`).join('') || '<span class="stat">Chưa hạ được mục tiêu nào</span>';
-  showCard(`<h2>💥 Xe tăng bị phá huỷ</h2><p style="font-size:22px">Điểm: <b style="color:#ffca28">${score}</b> · trụ được <b>${wave}</b> đợt</p><div class="stats">${st}</div>
+  showCard(`<h2>💥 Xe tăng hỏng mất rồi</h2><p style="font-size:22px">Điểm: <b style="color:#ffca28">${score}</b> · trụ được <b>${wave}</b> đợt</p><div class="stats">${st}</div>
     ${entry ? `<p class="rank">🏆 Bạn đứng <b>hạng ${rank + 1}</b>! Tên: <input id="pname" maxlength="16" value="${escH(entry.n)}"></p>` : ''}
     ${boardTable(board.slice(0, 5), entry)}
     <div class="row"><button class="btn" data-act="again">🔁 Chơi lại</button><button class="btn ghost" data-act="menu">☰ Menu</button>${HOME ? `<a class="btn ghost" href="${HOME}">🏠 Trang chủ</a>` : ''}</div>`);
@@ -1522,7 +1522,7 @@ function showPads() { pads.classList.toggle('hidden', !(app === 'play' && ctlMod
 
 /* ---------- Chiến dịch 30 màn ---------- */
 const REG = [['Đồng cỏ', '🌿', 0], ['Sa mạc', '🏜️', 1], ['Núi tuyết', '❄️', 2], ['Thành phố', '🏙️', 3], ['Bờ biển', '🏖️', 4]];
-const MIS = { waves: ['⚔️', 'Diệt hết xe địch', 'Bắn hạ mọi xe địch, đừng để xe mình hết lượt.'], hold: ['🌉', 'Giữ cầu', 'Địch bắn phá cây cầu. Giữ cầu đứng vững tới hết giờ!'], escort: ['🚑', 'Hộ tống xe cứu thương', 'Che chở 3 xe cứu thương chạy sang phải an toàn.'], base: ['🏭', 'Phá căn cứ', 'Phá hết kho đạn ⚠️ và ra-đa của địch.'], boss: ['☠️', 'Đánh trùm', 'Tìm điểm yếu đang phát sáng của trùm!'] };
+const MIS = { waves: ['⚔️', 'Hạ hết xe đối thủ', 'Bắn trúng mọi xe đối thủ, đừng để xe mình hết lượt.'], hold: ['🌉', 'Giữ cầu', 'Đối thủ bắn vào cây cầu. Giữ cầu đứng vững tới hết giờ!'], escort: ['🚑', 'Hộ tống xe cứu thương', 'Che chở 3 xe cứu thương chạy sang phải an toàn.'], base: ['🏭', 'Phá căn cứ', 'Phá hết kho đạn ⚠️ và ra-đa của đối thủ.'], boss: ['☠️', 'Đánh trùm', 'Tìm điểm yếu đang phát sáng của trùm!'] };
 const CAMP = [
   ['Tiếng súng đầu tiên', 'waves', 'day'], ['Cây cầu làng', 'hold', 'day'], ['Đêm trên đồng', 'waves', 'night'], ['Đoàn xe trắng', 'escort', 'rain'], ['Kho đạn trong rừng', 'base', 'day'], ['Siêu xe tăng', 'boss', 'day'],
   ['Cát bỏng', 'waves', 'day'], ['Vượt sa mạc', 'escort', 'day'], ['Căn cứ giữa đụn cát', 'base', 'storm'], ['Cầu ốc đảo', 'hold', 'day'], ['Đêm sa mạc', 'waves', 'night'], ['Tàu hoả bọc thép', 'boss', 'storm'],
@@ -1553,7 +1553,7 @@ function stageTick(dt) {
   const s = stage; s.time += dt; s.spT -= dt; supplyT -= dt; if (supplyT <= 0) { supplyT = rand(15, 21); spawnCargo(); }
   const mob = enemies.filter(e => !e.stat && !isBoss(e) && e.idx === undefined).length, go = (cap, gap) => { if (s.spT <= 0 && mob < cap) { nextFoe(s); s.spT = gap * rand(0.8, 1.2); return 1; } };
   let g = '';
-  if (s.t === 'waves') { const q = s.waves[s.wi]; if (q && q.length) { if (s.spT <= 0 && mob < s.cap + 1) { spawnEnemy(q.shift()); s.spT = s.gapS * 0.42; } } else if (!enemies.length) { s.wi++; s.spT = 1.6; if (s.wi >= s.waves.length) return winStage(); banner = { text: 'ĐỢT ' + (s.wi + 1) + '/' + s.waves.length, sub: s.waves[s.wi].length + ' xe địch đang tới', t: 0 }; sfx.horn(); } g = `⚔️ Đợt ${Math.min(s.wi + 1, s.waves.length)}/${s.waves.length} · còn ${enemies.length + (q ? q.length : 0)} xe`; }
+  if (s.t === 'waves') { const q = s.waves[s.wi]; if (q && q.length) { if (s.spT <= 0 && mob < s.cap + 1) { spawnEnemy(q.shift()); s.spT = s.gapS * 0.42; } } else if (!enemies.length) { s.wi++; s.spT = 1.6; if (s.wi >= s.waves.length) return winStage(); banner = { text: 'ĐỢT ' + (s.wi + 1) + '/' + s.waves.length, sub: s.waves[s.wi].length + ' xe đối thủ đang tới', t: 0 }; sfx.horn(); } g = `⚔️ Đợt ${Math.min(s.wi + 1, s.waves.length)}/${s.waves.length} · còn ${enemies.length + (q ? q.length : 0)} xe`; }
   else if (s.t === 'hold') { go(s.cap - (s.r > 3 ? 1 : 0), s.gapS); s.T -= dt; g = `🌉 Giữ cầu: ${Math.max(0, Math.ceil(s.T))} giây`; if (allies[0].dead) return failStage('Cây cầu đã sập.'); if (s.T <= 0) return winStage(); }
   else if (s.t === 'escort') { go(s.cap + 1, s.gapS * 0.72); const v = (W + 460 * U) / 44; let on = 0, ok = 0; allies.forEach(a => { if (a.dead) return; if (a.out) { ok++; return; } on++; a.vx = v; a.x += v * dt; if (Math.random() < dt * 8 && a.x > 0) fx.push({ k: 'dust', x: a.x - 38 * U, y: a.y + rand(-10, 10) * U, vx: -10 * U, vy: 0, r: 6 * U, life: 0, max: 0.9 }); if (a.x > W + 50 * U) { a.out = 1; score += 200; sfx.pickup(); } }); g = `🚑 An toàn ${ok}/3`; if (!on) return ok ? winStage() : failStage('Không xe cứu thương nào tới nơi.'); }
   else if (s.t === 'base') { go(s.cap, s.gapS * 1.1); const n = enemies.filter(e => e.type === 'depot' || e.type === 'radar').length; g = `🏭 Còn ${n} mục tiêu`; if (!n) return winStage(); }
@@ -1562,7 +1562,7 @@ function stageTick(dt) {
 }
 function winStage() { waveState = 'won'; waveT = 2; banner = { text: 'CHIẾN THẮNG!', sub: stage.name, t: 0 }; sfx.victory(); eshells = []; markers = []; for (const e of enemies.slice()) if (!e.air) { explosion(e.x, e.y, 34 * U, { metal: 1 }); } enemies = []; rail = null; }
 function starsOf() { const s = stage; let n = 1; if (!lost) n++; const a = allies; if (s.t === 'hold' ? a[0].hp >= a[0].max * 0.5 : s.t === 'escort' ? a.every(x => x.out) : player.hp >= player.maxHp * 0.5) n++; return n; }
-const goal3 = t => t === 'hold' ? 'cầu còn hơn nửa máu' : t === 'escort' ? 'đủ 3 xe tới nơi' : 'xe còn hơn nửa máu';
+const goal3 = t => t === 'hold' ? 'cầu còn hơn nửa độ bền' : t === 'escort' ? 'đủ 3 xe tới nơi' : 'xe còn hơn nửa độ bền';
 const starRow = n => '<div class="stars">' + [0, 1, 2].map(k => `<i class="${k < n ? 'on' : ''}" style="animation-delay:${0.25 + k * 0.3}s">★</i>`).join('') + '</div>';
 function saveProg() { saveLS('xt_prog', prog); }
 function quiet() { engineAudio(0, 0, true); mus.intensity = 0; $('ammoBar').classList.add('hidden'); keys.l = keys.r = 0; ctl.down = false; showPads(); }
@@ -1571,14 +1571,14 @@ function stageWon() {
   const more = s.i < CAMP.length - 1, nx = more ? CAMP[s.i + 1] : null; showCard(`<h2>🎉 Qua màn ${s.i + 1}: ${s.name}</h2>${starRow(n)}<p class="sub">⭐ hoàn thành · ⭐ không mất xe nào · ⭐ ${goal3(s.t)}</p><p>Nhận <b class="md">+${md} 🎖️</b> · đang có <b class="md">${prog.medals} 🎖️</b></p>${more ? `<p class="sub">Tiếp theo: ${MIS[nx[1]][0]} <b>${nx[0]}</b> sau <b id="anS">3</b> giây…</p>` : '<p><b>🏆 Đã hoàn thành cả chiến dịch!</b></p>'}<div class="row">${more ? '<button class="btn" data-act="nextst">Màn tiếp ▶</button>' : ''}<button class="btn alt" data-act="garage">🛠 Xưởng xe</button><button class="btn ghost" data-act="again">🔁 Chơi lại</button><button class="btn ghost" data-act="map">🗺️ Bản đồ</button></div>`);
   if (more) { let k = 3; clearInterval(autoT); autoT = setInterval(() => { const el = $('anS'); if (!el || app !== 'result') return clearInterval(autoT); el.textContent = --k; if (k <= 0) { clearInterval(autoT); doAction('nextst'); } }, 1000); }
 }
-function failStage(why) { app = 'result'; quiet(); sfx.over(); const s = stage; showCard(`<h2>Chưa qua được màn ${s.i + 1}</h2><p>${why}</p><p class="sub">${{ hold: 'Mẹo: bắn trước những xe đang chĩa nòng vào cầu.', escort: 'Mẹo: dọn xe địch ở gần đoàn xe cứu thương trước.', base: 'Mẹo: thùng xăng đỏ nổ rất mạnh, hãy bắn khi địch đứng gần.', boss: 'Mẹo: nhắm đúng vòng sáng, sát thương tăng 2,5 lần.', waves: 'Mẹo: nấp sau boongke khi thấy nhiều đạn bay tới.' }[s.t]}</p><div class="row"><button class="btn" data-act="again">🔁 Thử lại</button><button class="btn alt" data-act="garage">🛠 Xưởng xe</button><button class="btn ghost" data-act="map">🗺️ Bản đồ</button>${opts.diff ? '<button class="btn ghost" data-act="easier">🙂 Giảm độ khó</button>' : ''}</div>`); }
+function failStage(why) { app = 'result'; quiet(); sfx.over(); const s = stage; showCard(`<h2>Chưa qua được màn ${s.i + 1}</h2><p>${why}</p><p class="sub">${{ hold: 'Mẹo: bắn trước những xe đang chĩa nòng vào cầu.', escort: 'Mẹo: dọn xe đối thủ ở gần đoàn xe cứu thương trước.', base: 'Mẹo: thùng xăng đỏ nổ rất mạnh, hãy bắn khi xe đối thủ đứng gần.', boss: 'Mẹo: nhắm đúng vòng sáng, sát thương tăng 2,5 lần.', waves: 'Mẹo: nấp sau boongke khi thấy nhiều đạn bay tới.' }[s.t]}</p><div class="row"><button class="btn" data-act="again">🔁 Thử lại</button><button class="btn alt" data-act="garage">🛠 Xưởng xe</button><button class="btn ghost" data-act="map">🗺️ Bản đồ</button>${opts.diff ? '<button class="btn ghost" data-act="easier">🙂 Giảm độ khó</button>' : ''}</div>`); }
 const unlocked = i => i % 6 === 0 || !!prog.best[i - 1] || !!prog.best[i], curStage = () => { for (let i = 0; i < CAMP.length; i++) if (!prog.best[i]) return i; return CAMP.length - 1; };
 function showMap() { app = 'menu'; quiet(); $('hud').classList.add('hidden'); const tot = Object.values(prog.best).reduce((a, b) => a + b, 0), cur = curStage(); showCard(`<h2>🗺️ Chiến dịch</h2><p class="sub">⭐ ${tot}/90 · 🎖️ ${prog.medals}</p>${REG.map((r, k) => `<div class="reg r${k}"><b>${r[1]} ${r[0]}</b><div>${CAMP.slice(k * 6, k * 6 + 6).map((m, j) => { const i = k * 6 + j, u = unlocked(i), b = prog.best[i] || 0; return `<button class="nd ${u ? '' : 'lock'} ${i === cur ? 'cur' : ''}" ${u ? `data-act="stage" data-i="${i}"` : 'disabled'} title="${m[0]}"><span>${u ? MIS[m[1]][0] : '🔒'}</span><small>${i + 1}</small><em>${'★'.repeat(b)}${'☆'.repeat(u ? 3 - b : 0)}</em></button>`; }).join('')}</div></div>`).join('')}<div class="row"><button class="btn alt" data-act="garage">🛠 Xưởng xe</button><button class="btn ghost" data-act="menu">‹ Quay lại</button></div>`); const el = card.querySelector('.nd.cur'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center' }); }
 
 /* ---------- Xưởng xe ---------- */
 const TANKS = [{ id: 'thep', n: 'Thép', d: 'Cân bằng, dễ lái', c: 0, len: 86, wid: 60 }, { id: 'bao', n: 'Báo', d: 'Chạy và bắn rất nhanh, giáp mỏng', c: 12, len: 80, wid: 52, hp: -30, sp: 1.4, rl: 0.8 }, { id: 'voi', n: 'Voi', d: 'Giáp dày, đạn nổ to, chạy chậm', c: 25, len: 98, wid: 70, hp: 70, sp: 0.85, rl: 1.15, bl: 1.3 }, { id: 'rong', n: 'Rồng', d: 'Hai nòng, mỗi lần bắn hai viên', c: 40, len: 96, wid: 66, hp: 25, rl: 1.2, twin: 1 }];
 const SKINS = [['reu', 'Rêu', '#5b6a36', 0], ['cat', 'Cát', '#b0935a', 4], ['tuyet', 'Tuyết', '#b9c6cf', 4], ['bien', 'Biển', '#3a6f96', 6], ['do', 'Đỏ', '#a63a34', 6], ['hong', 'Hồng', '#d1739a', 6]];
-const PERM = [['armor', '🧱', 'Giáp', '+20 máu mỗi cấp'], ['gun', '⏩', 'Nạp đạn', 'Bắn nhanh hơn 7%'], ['blast', '💣', 'Đầu đạn', 'Nổ rộng hơn 8%'], ['eng', '⚙️', 'Động cơ', 'Chạy nhanh hơn 10%'], ['sup', '📦', 'Hậu cần', 'Thêm đạn lúc xuất phát']], PCOST = [5, 9, 15];
+const PERM = [['armor', '🧱', 'Giáp', '+20 độ bền mỗi cấp'], ['gun', '⏩', 'Nạp đạn', 'Bắn nhanh hơn 7%'], ['blast', '💣', 'Đầu đạn', 'Nổ rộng hơn 8%'], ['eng', '⚙️', 'Động cơ', 'Chạy nhanh hơn 10%'], ['sup', '📦', 'Hậu cần', 'Thêm đạn lúc xuất phát']], PCOST = [5, 9, 15];
 const tankOf = () => TANKS.find(t => t.id === prog.tank) || TANKS[0], skinOf = () => SKINS.find(s => s[0] === prog.skin) || SKINS[0], pl = k => prog.perm[k] || 0;
 function applyTank() { const T = tankOf(), hp = 150 + (T.hp || 0) + pl('armor') * 20; Object.assign(player, { len: T.len, wid: T.wid, twin: T.twin || 0, col: skinOf()[2], hp, maxHp: hp, lives: stage ? 2 : 3, speed: 210 * (T.sp || 1) * (1 + pl('eng') * 0.1), reload: 0.6 * (T.rl || 1) * Math.pow(0.93, pl('gun')), blast: 44 * (T.bl || 1) * (1 + pl('blast') * 0.08) }); const n = pl('sup'); player.ammo.he = 3 + n * 2; player.ammo.ap = n * 3; player.ammo.missile = n * 2; }
 function tankPic(id, skin, sc) { const T = TANKS.find(t => t.id === id), cv = document.createElement('canvas'); cv.width = 220; cv.height = 130; const g = cv.getContext('2d'), u = U, z = 1.05 * (sc || 1); g.translate(95, 65); g.scale(z / u, z / u); drawTank(g, { x: 0, y: 0, hull: 0, turret: 0, len: T.len, wid: T.wid, col: SKINS.find(s => s[0] === skin)[2], isPlayer: 1, type: 'player', twin: T.twin }); return cv.toDataURL(); }
